@@ -1,0 +1,101 @@
+{
+  "name": "cite-truth-vscode",
+  "displayName": "CiteTruth — AI BibTeX & DOI Citation Verifier",
+  "description": "Catch AI-hallucinated BibTeX entries, fake DOIs, and swapped publication years right inside your editor against Crossref, OpenAlex & arXiv — with inline diagnostics and 1-click auto-fixed BibTeX.",
+  "version": "1.0.0",
+  "publisher": "kestrel-devtools",
+  "license": "MIT",
+  "icon": "media/icon.png",
+  "galleryBanner": {
+    "color": "#111827",
+    "theme": "dark"
+  },
+  "homepage": "https://kestreldevtools.site/cite.html",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/augustfu-droid/vscode-cite-truth.git"
+  },
+  "bugs": {
+    "url": "https://github.com/augustfu-droid/vscode-cite-truth/issues"
+  },
+  "engines": {
+    "vscode": "^1.85.0",
+    "node": ">=20.0.0"
+  },
+  "categories": [
+    "Linters",
+    "Other"
+  ],
+  "keywords": [
+    "bibtex",
+    "latex",
+    "citations",
+    "doi",
+    "arxiv",
+    "crossref",
+    "openalex",
+    "academic",
+    "ai",
+    "hallucination",
+    "research",
+    "mcp"
+  ],
+  "activationEvents": [
+    "onLanguage:bibtex",
+    "onLanguage:latex",
+    "onCommand:citeTruth.verifyActiveBib",
+    "onCommand:citeTruth.verifySelection",
+    "onCommand:citeTruth.exportFixedBib",
+    "onCommand:citeTruth.openWebApp"
+  ],
+  "main": "./src/extension.js",
+  "scripts": {
+    "test": "node --test test/*.test.js",
+    "icon": "node scripts/generate-icon.js",
+    "package": "npx --yes @vscode/vsce package --no-dependencies -o dist/cite-truth-vscode-1.0.0.vsix"
+  },
+  "contributes": {
+    "commands": [
+      {
+        "command": "citeTruth.verifyActiveBib",
+        "title": "CiteTruth: Verify Active .bib File"
+      },
+      {
+        "command": "citeTruth.verifySelection",
+        "title": "CiteTruth: Verify Selected Citation / DOI"
+      },
+      {
+        "command": "citeTruth.exportFixedBib",
+        "title": "CiteTruth: Open Auto-Fixed .bib in New Editor"
+      },
+      {
+        "command": "citeTruth.openWebApp",
+        "title": "CiteTruth: Open Free Browser Verifier"
+      }
+    ],
+    "menus": {
+      "editor/context": [
+        {
+          "command": "citeTruth.verifyActiveBib",
+          "when": "resourceExtname == .bib",
+          "group": "navigation@100"
+        },
+        {
+          "command": "citeTruth.verifySelection",
+          "when": "editorHasSelection",
+          "group": "navigation@101"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "CiteTruth Citation Verifier",
+      "properties": {
+        "citeTruth.timeoutMs": {
+          "type": "number",
+          "default": 10000,
+          "description": "Timeout in milliseconds for each Crossref / OpenAlex / arXiv API lookup."
+        }
+      }
+    }
+  }
+}
