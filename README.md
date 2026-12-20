@@ -24,4 +24,6 @@ LLMs routinely invent plausible-looking DOIs, shift publication years, or mangle
 
 - **Free Zero-Install Browser App**: [kestreldevtools.site/cite.html](https://kestreldevtools.site/cite.html)
 - **CLI & Stdio MCP Server**: `npx cite-truth` ([GitHub](https://github.com/augustfu-droid/cite-truth) · [npm](https://www.npmjs.com/package/cite-truth))
+- **Agent Usage Radar (Official MCP Registry)**: Audit local token spend across 38+ AI tools ([kestreldevtools.site/radar.html](https://kestreldevtools.site/radar.html))
+- **RulesLint (Official MCP Registry)**: Audit `CLAUDE.md` / `AGENTS.md` / `.cursorrules` for hidden backdoors ([Open VSX](https://open-vsx.org/extension/kestrel-devtools/rules-lint-vscode) · [kestreldevtools.site/rules.html](https://kestreldevtools.site/rules.html))
 - **MCP Bloat Auditor**: [Open VSX](https://open-vsx.org/extension/kestrel-devtools/mcp-bloat-vscode) · **TokenGuard**: [Open VSX](https://open-vsx.org/extension/kestrel-devtools/tokenguard-vscode)

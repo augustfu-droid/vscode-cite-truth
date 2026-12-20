@@ -2,7 +2,7 @@
   "name": "cite-truth-vscode",
   "displayName": "CiteTruth — AI BibTeX & DOI Citation Verifier",
   "description": "Catch AI-hallucinated BibTeX entries, fake DOIs, and swapped publication years right inside your editor against Crossref, OpenAlex & arXiv — with inline diagnostics and 1-click auto-fixed BibTeX.",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "publisher": "kestrel-devtools",
   "license": "MIT",
   "icon": "media/icon.png",
@@ -52,7 +52,7 @@
   "scripts": {
     "test": "node --test test/*.test.js",
     "icon": "node scripts/generate-icon.js",
-    "package": "npx --yes @vscode/vsce package --no-dependencies -o dist/cite-truth-vscode-1.0.0.vsix"
+    "package": "npx --yes @vscode/vsce package --no-dependencies -o dist/cite-truth-vscode-1.0.1.vsix"
   },
   "contributes": {
     "commands": [
